@@ -1,0 +1,49 @@
+ip: ipmi
+contract: { aw: 8, dw: 32 }
+base: 0x00000CA2
+size: 0x100
+regs:
+  - name: data_in
+    offset: 0x00
+    desc: KCS DATA_IN host byte write (write 0x68 in READ state requests next byte)
+    fields: [{ name: val, bits: "7:0", sw: w, hw: na, swmod: true, wrdata: true, reset: 0 }]
+  - name: cmd
+    offset: 0x04
+    desc: KCS CMD write (0x60 ABORT, 0x61 WRITE_START, 0x62 WRITE_END)
+    fields: [{ name: val, bits: "7:0", sw: w, hw: na, swmod: true, wrdata: true, reset: 0 }]
+  - name: status
+    offset: 0x08
+    desc: KCS STATUS ({s1s0[7:6], oem[5:4], cd[3], smsatn[2], ibf[1], obf[0]})
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: data_out
+    offset: 0x0C
+    desc: KCS DATA_OUT byte readback (read clears OBF)
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true, swacc: true }]
+  - name: bt_ctrl
+    offset: 0x10
+    desc: BT control handshake
+    fields: [{ name: val, bits: "7:0", sw: rw, hw: r, swmod: true, reset: 0 }]
+  - name: bt_h2b
+    offset: 0x14
+    desc: BT host-to-BMC data word
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: bt_b2h
+    offset: 0x18
+    desc: BT BMC-to-host response word
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: irq_en
+    offset: 0x1C
+    desc: Enable OBF interrupt bit 0
+    fields: [{ name: en, bits: "0:0", sw: rw, hw: r, reset: 0 }]
+  - name: arch_id
+    offset: 0xF4
+    desc: Architecture identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: cap
+    offset: 0xF8
+    desc: Hardware capability mask
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: version
+    offset: 0xFC
+    desc: IP version identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]

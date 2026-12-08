@@ -1,0 +1,48 @@
+name: ipmi
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang: bsv
+identity:
+  slug: ipmi-xirang-bsv
+  display_name: IPMI KCS and BMC Host Interface
+  summary: IPMI KCS state machine with ABORT recovery, BT registers, and optional BMC responder for App commands.
+  category: peripheral
+  subcategories:
+  - ipmi
+  - bmc
+  ip_family: ipmi
+  integration_profile:
+  - apb4-slave
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 8
+    dw: 32
+  irq:
+  - name: irq
+    kind: level
+params: {}
+features:
+  bmc:
+    type: bool
+    default: true
+    desc: Enable built-in BMC responder for Get Device ID, Self Test, and Watchdog
+test:
+  extra:
+  - bmc: true
+  - bmc: false
+emit:
+- kind: bsv
+  package: Ipmi
+  module: mkIpmi
+  config_type: IpmiCfg
+  interface: IpmiIfc
+  ctrl: regs
+- kind: verilog-flat
+  bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1
